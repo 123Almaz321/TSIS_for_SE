@@ -30,6 +30,8 @@ Command: `npm test` (builds `dist/`, serves it on a local server, runs `tests/ru
 - Run 2: 17 / 18 — D-02, D-03, D-04 fixed; T18 failed (new defect D-05, timing-dependent). Output: `run-2-output.txt`.
 - Run 3: **18 / 18 passed, three consecutive runs** after fixing D-05. Output: `run-3-output.txt`, results: `results-run-3.json`.
 
+- Run 4: **18 / 18** after fixing D-06 (visual wrap found on the D-02 screenshot). Output: `run-4-output.txt`.
+
 ## Traceability: acceptance criteria → tests → result
 | Acceptance criterion | Requirement / story | Tests | Result |
 | --- | --- | --- | --- |
