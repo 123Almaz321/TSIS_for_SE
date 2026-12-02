@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-02T14:56:55.017Z",
+  "date": "2026-12-02T15:00:13.008Z",
   "summary": "18/18 passed · engines run: chromium · not run: firefox, webkit (browser not installed)",
   "results": [
     {
@@ -9,7 +9,7 @@
       "ac": "AC-01, FR-01, NFR-02",
       "status": "PASS",
       "error": "",
-      "ms": 2569
+      "ms": 2731
     },
     {
       "engine": "chromium",
@@ -18,7 +18,7 @@
       "ac": "AC-01, US-01",
       "status": "PASS",
       "error": "",
-      "ms": 581
+      "ms": 603
     },
     {
       "engine": "chromium",
@@ -27,7 +27,7 @@
       "ac": "AC-02, FR-02, US-02",
       "status": "PASS",
       "error": "",
-      "ms": 4856
+      "ms": 4897
     },
     {
       "engine": "chromium",
@@ -36,7 +36,7 @@
       "ac": "AC-02, NFR-07",
       "status": "PASS",
       "error": "",
-      "ms": 1134
+      "ms": 1181
     },
     {
       "engine": "chromium",
@@ -45,7 +45,7 @@
       "ac": "AC-03, FR-03",
       "status": "PASS",
       "error": "",
-      "ms": 495
+      "ms": 625
     },
     {
       "engine": "chromium",
@@ -54,7 +54,7 @@
       "ac": "AC-04, FR-04, FR-05",
       "status": "PASS",
       "error": "",
-      "ms": 197
+      "ms": 217
     },
     {
       "engine": "chromium",
@@ -63,7 +63,7 @@
       "ac": "AC-05, FR-06",
       "status": "PASS",
       "error": "",
-      "ms": 341
+      "ms": 265
     },
     {
       "engine": "chromium",
@@ -72,7 +72,7 @@
       "ac": "AC-05, Definition of done",
       "status": "PASS",
       "error": "",
-      "ms": 699
+      "ms": 689
     },
     {
       "engine": "chromium",
@@ -81,7 +81,7 @@
       "ac": "AC-06, FR-09, NFR-03",
       "status": "PASS",
       "error": "",
-      "ms": 2354
+      "ms": 1441
     },
     {
       "engine": "chromium",
@@ -90,7 +90,7 @@
       "ac": "AC-07, FR-09",
       "status": "PASS",
       "error": "",
-      "ms": 290
+      "ms": 306
     },
     {
       "engine": "chromium",
@@ -99,7 +99,7 @@
       "ac": "AC-08, NFR-01, US-06",
       "status": "PASS",
       "error": "",
-      "ms": 1778
+      "ms": 2234
     },
     {
       "engine": "chromium",
@@ -108,7 +108,7 @@
       "ac": "AC-09, NFR-03, US-07",
       "status": "PASS",
       "error": "",
-      "ms": 1174
+      "ms": 1152
     },
     {
       "engine": "chromium",
@@ -117,7 +117,7 @@
       "ac": "AC-09, NFR-03",
       "status": "PASS",
       "error": "",
-      "ms": 182
+      "ms": 223
     },
     {
       "engine": "chromium",
@@ -135,7 +135,7 @@
       "ac": "AC-10, NFR-04, NFR-05",
       "status": "PASS",
       "error": "",
-      "ms": 769
+      "ms": 971
     },
     {
       "engine": "chromium",
@@ -153,7 +153,7 @@
       "ac": "NFR-01, NFR-05",
       "status": "PASS",
       "error": "",
-      "ms": 127
+      "ms": 139
     },
     {
       "engine": "chromium",
@@ -162,7 +162,7 @@
       "ac": "NFR-03, D-01",
       "status": "PASS",
       "error": "",
-      "ms": 276
+      "ms": 284
     }
   ]
 }

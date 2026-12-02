@@ -18,6 +18,11 @@ const pageUrl = (lang, page) => `${config.url}/${lang}/${page === 'index' ? '' :
 const logo = `<svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="10"/><text x="20" y="26" text-anchor="middle">AK</text></svg>`;
 const extIcon = `<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2h5v5M14 2 7 9M12 9v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h4"/></svg>`;
 
+const langAttrs = (l) => `hreflang="${l}" lang="${l}" data-lang="${l}"`;
+const alternatesFor = (page) => config.languages.map((l) => [l, pageUrl(l, page)]);
+const cardList = (items, cls, inner) =>
+  `<ul class="${cls}" role="list">${items.map((i) => `<li class="card reveal">${inner(i)}</li>`).join('')}</ul>`;
+
 function external(href, text, c) {
   return `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${esc(text)}${extIcon}<span class="visually-hidden"> (${esc(c.site.external)})</span></a>`;
 }
@@ -31,7 +36,7 @@ function header(lang, page) {
     .map((l) => {
       const o = content[l];
       const current = l === lang ? ' aria-current="true"' : '';
-      return `<li><a href="../${l}/${file(page)}" hreflang="${l}" lang="${l}" data-lang="${l}"${current}><span aria-hidden="true">${o.label}</span><span class="visually-hidden">${esc(o.native)}</span></a></li>`;
+      return `<li><a href="../${l}/${file(page)}" ${langAttrs(l)}${current}><span aria-hidden="true">${o.label}</span><span class="visually-hidden">${esc(o.native)}</span></a></li>`;
     })
     .join('');
   return `<a class="skip-link" href="#main">${esc(c.site.skip)}</a>
@@ -50,7 +55,7 @@ function header(lang, page) {
 function footer(lang, page) {
   const c = content[lang];
   const langs = config.languages
-    .map((l) => `<a href="../${l}/${file(page)}" hreflang="${l}" lang="${l}" data-lang="${l}">${esc(content[l].native)}</a>`)
+    .map((l) => `<a href="../${l}/${file(page)}" ${langAttrs(l)}>${esc(content[l].native)}</a>`)
     .join(' · ');
   return `<footer class="site-footer">
   <div class="container footer-inner">
@@ -61,8 +66,7 @@ function footer(lang, page) {
 </footer>`;
 }
 
-function head({ lang, title, description, canonical, alternates, depth }) {
-  const prefix = depth === 0 ? '' : '../';
+function head({ lang, title, description, canonical, alternates, assets }) {
   const alt = alternates
     ? alternates.map(([l, href]) => `<link rel="alternate" hreflang="${l}" href="${esc(href)}">`).join('\n  ') +
       `\n  <link rel="alternate" hreflang="x-default" href="${esc(config.url)}/">`
@@ -81,9 +85,9 @@ function head({ lang, title, description, canonical, alternates, depth }) {
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:type" content="website">
-  <link rel="icon" href="${prefix}assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="${prefix}assets/css/style.css">
-  <script src="${prefix}assets/js/main.js" defer></script>
+  <link rel="icon" href="${assets}assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="${assets}assets/css/style.css">
+  <script src="${assets}assets/js/main.js" defer></script>
 </head>`;
 }
 
@@ -92,9 +96,6 @@ const list = (items) => `<ul class="bullets">${items.map((i) => `<li>${esc(i)}</
 const renderers = {
   index(c) {
     const p = c.index;
-    const cards = p.cards
-      .map((k) => `<li class="card reveal"><h3><a href="${file(k.page)}">${esc(k.title)}</a></h3><p>${esc(k.text)}</p></li>`)
-      .join('');
     return `<section class="hero">
   <p class="eyebrow">${esc(p.eyebrow)}</p>
   <h1>${esc(p.h1)}</h1>
@@ -106,22 +107,19 @@ const renderers = {
   <h2 id="now-title">${esc(p.nowTitle)}</h2>
   ${list(p.now)}
 </section>
-<ul class="cards" role="list">${cards}</ul>`;
+${cardList(p.cards, 'cards', (k) => `<h3><a href="${file(k.page)}">${esc(k.title)}</a></h3><p>${esc(k.text)}</p>`)}`;
   },
   education(c) {
     const p = c.education;
     const items = p.items
       .map((i) => `<li class="timeline-item reveal"><h2 class="timeline-title">${esc(i.title)}</h2><p class="meta">${esc(i.meta)}</p><p>${esc(i.text)}</p></li>`)
       .join('');
-    const subjects = p.subjects
-      .map((s) => `<li class="card reveal"><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p></li>`)
-      .join('');
     return `<h1>${esc(p.h1)}</h1>
 <p class="lead">${esc(p.intro)}</p>
 <ol class="timeline">${items}</ol>
 <section aria-labelledby="subjects-title">
   <h2 id="subjects-title">${esc(p.subjectsTitle)}</h2>
-  <ul class="cards cards-2" role="list">${subjects}</ul>
+  ${cardList(p.subjects, 'cards cards-2', (k) => `<h3>${esc(k.name)}</h3><p>${esc(k.text)}</p>`)}
 </section>
 <section class="panel reveal" aria-labelledby="current-title">
   <h2 id="current-title">${esc(p.currentTitle)}</h2>
@@ -203,8 +201,7 @@ const renderers = {
 function buildPage(lang, page) {
   const c = content[lang];
   const meta = c[page];
-  const alternates = config.languages.map((l) => [l, pageUrl(l, page)]);
-  const html = `${head({ lang, title: meta.title, description: meta.description, canonical: pageUrl(lang, page), alternates, depth: 1 })}
+  const html = `${head({ lang, title: meta.title, description: meta.description, canonical: pageUrl(lang, page), alternates: alternatesFor(page), assets: '../' })}
 <body data-lang="${lang}" data-page="${page}">
 ${header(lang, page)}
 <main id="main" class="container" tabindex="-1">
@@ -219,10 +216,10 @@ ${footer(lang, page)}
 
 function buildRoot() {
   const links = config.languages
-    .map((l) => `<li><a class="button" href="${l}/" hreflang="${l}" lang="${l}" data-lang="${l}">${esc(content[l].native)}</a></li>`)
+    .map((l) => `<li><a class="button" href="${l}/" ${langAttrs(l)}>${esc(content[l].native)}</a></li>`)
     .join('');
   const texts = config.languages.map((l) => `<p lang="${l}">${esc(content[l].root.text)}</p>`).join('');
-  const html = `${head({ lang: 'kk', title: `${content.kk.root.title} · ${content.ru.root.title} · ${content.en.root.title}`, description: content.en.index.description, canonical: `${config.url}/`, alternates: config.languages.map((l) => [l, pageUrl(l, 'index')]), depth: 0 })}
+  const html = `${head({ lang: 'kk', title: `${content.kk.root.title} · ${content.ru.root.title} · ${content.en.root.title}`, description: content.en.index.description, canonical: `${config.url}/`, alternates: alternatesFor('index'), assets: '' })}
 <body data-page="root" class="center-page">
 <main id="main" class="container chooser">
   ${logo}
@@ -240,9 +237,7 @@ function build404() {
   const blocks = config.languages
     .map((l) => `<section lang="${l}"><h2>${esc(content[l].notFound.title)}</h2><p>${esc(content[l].notFound.text)} <a href="/${l}/" hreflang="${l}" data-lang="${l}">${esc(content[l].nav.index)}</a></p></section>`)
     .join('');
-  const html = `${head({ lang: 'kk', title: `404 · ${content.kk.notFound.title} · ${content.ru.notFound.title} · ${content.en.notFound.title}`, description: content.en.notFound.text, depth: 0 })
-    .replace(/href="assets\//g, 'href="/assets/')
-    .replace(/src="assets\//g, 'src="/assets/')}
+  const html = `${head({ lang: 'kk', title: `404 · ${content.kk.notFound.title} · ${content.ru.notFound.title} · ${content.en.notFound.title}`, description: content.en.notFound.text, assets: '/' })}
 <body data-page="404" class="center-page">
 <main id="main" class="container chooser">
   ${logo}

@@ -1,0 +1,10 @@
+$ diff -rq dist-before dist
+Files /tmp/dist-before/assets/css/style.css and dist/assets/css/style.css differ
+Files /tmp/dist-before/assets/js/main.js and dist/assets/js/main.js differ
+[exit: 1]
+
+$ diff (HTML files only)
+all 17 HTML files, .htaccess, robots.txt, favicon: IDENTICAL
+
+Computed styles compared: 102 page states (17 pages x 3 widths x light/dark), 8220 elements, 23 properties each -> 2 states differ
+Computed styles (rerun with the cursor moved away after clicking submit; the first comparison differed only in the hover colour of that button, which also differed between two runs of the OLD code): 102 page states, 8220 elements, 23 properties -> 0 differences
