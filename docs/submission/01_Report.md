@@ -471,7 +471,7 @@ Tests after the changes: run 6 — **18 / 18** (`docs/evidence/tests/run-6-outpu
 - There is no server-side email: the form opens the visitor's email app.
 - The free plan has daily traffic limits.
 
-![Home page after launch (dark mode)](img/home-ru-desktop.png){width=80%}
+![Home page after launch](img/home-ru-desktop.png){width=80%}
 
 # 9. Reflection
 
