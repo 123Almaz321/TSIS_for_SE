@@ -29,7 +29,7 @@ No authentication or private area (nothing private is published, so no login is 
 | RK-02 | Wrong or unnatural Kazakh translation | Student reviews every Kazakh string; consistent terminology table |
 | RK-03 | InfinityFree limits (no PHP mail, file limits, SSL delay) | Static site; mailto form; SSL issued in the panel before launch |
 | RK-04 | AI-generated false claims | No achievements invented; "in progress" labels where true |
-| RK-05 | Copyright of images | Own icons and text; the only photo is a cropped personal edit with no third-party text or branding (see docs/02_content_privacy.md) |
+| RK-05 | Copyright of images | Own icons and text; the only image is the owner's parody poster of a book cover, published at his decision and replaceable at once (see docs/02_content_privacy.md) |
 
 ## Functional requirements
 | ID | Requirement |

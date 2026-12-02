@@ -245,13 +245,20 @@ main:focus {
   max-width: 44rem;
 }
 
-.hero-photo {
+.photo-frame {
+  width: min(100%, 360px);
+  margin: 1.5rem auto 2rem;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 10px);
+  background: var(--surface);
+}
+
+.photo-frame img {
   display: block;
   width: 100%;
   height: auto;
-  margin-top: 1.5rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--line);
+  border-radius: var(--radius);
 }
 
 .eyebrow {
