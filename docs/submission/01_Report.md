@@ -108,13 +108,15 @@ No authentication or private area (nothing private is published, so no login is 
 | 2 — Quality and launch | Review findings, user test findings, deployment | See "Iterations" in `01_Report.pdf` (Section 1) |
 
 ## Teacher supervision checkpoints
-| Checkpoint | Date | Feedback received | What changed |
+No supervision meetings with the teacher were held for this TSIS, so no teacher feedback was received and nothing was changed because of it. The checkpoints were replaced by self-checks against the brief and by the agentic review:
+
+| Checkpoint | Held with teacher | Substitute check actually done | What changed |
 | --- | --- | --- | --- |
-| #01 Requirements approval | to be filled by the student | | |
-| #02 Design approval | | | |
-| #03 Prototype review | | | |
-| #04 Quality review | | | |
-| #05 Launch review | | | |
+| #01 Requirements | No | Requirements checked against the brief (≥8 FR, ≥6 NFR, ≥6 user stories with Given/When/Then) | — |
+| #02 Design | No | Sitemap, sequence and component diagrams and wireframes reviewed before coding | — |
+| #03 Prototype | No | First output reviewed visually (tag `v0.1-first-output`) | D-01 found and fixed |
+| #04 Quality | No | 18 automated tests, agentic review RV-01…RV-11, user test with a classmate | D-02…D-08 fixed; 7 review findings accepted, 1 corrected, 1 rejected |
+| #05 Launch | No | Owner's checks on the public URL (Section 8) | Real URL set (RV-03), facts checked against the transcript (RV-02) |
 
 ## Iterations
 | Iteration | Done | Changes after review |
@@ -356,6 +358,7 @@ Command: `npm test` (builds `dist/`, serves it on a local server, runs `tests/ru
 | D-06 | Visual check of the D-02 fix (screenshot ru, 768 px) | After D-02 the header fitted, but "Алмаз Кураков" and "Обо мне" wrapped onto two lines; tests did not catch it | Root cause: narrower padding left the brand name and labels free to wrap. Fix: at 761–900 px the brand name is visually hidden (still read by screen readers, logo link keeps its name) and nav labels use `nowrap`. Re-run: 18/18; overflow 0 px at 761–960 px | fixed, run 4 |
 | D-07 | Report screenshot of the Contact page (1280 px) | The contacts panel stretched to the height of the form panel and looked empty | Root cause: grid items stretch by default. Fix: `align-items: start` on `.grid-2`. Re-run: 18/18 | fixed, run 7 |
 | D-08 | T06 (after RV-02 renaming) | **Test defect**: T06 counted a paired subject as two only when its name ended in "1 and 2"; the official transcript name "Programming Principles I and II" (and «... I және II», «... I и II») was counted as one, so kk failed with 6 of 7 subjects | Root cause: counting rule tied to one spelling. Fix: the rule accepts "2" or "II" followed by a space or the end of the name. Subjects on the site were not changed. Re-run: 18/18 PASS | fixed |
+| D-09 | Owner's header check on the public site (DevTools, 2 Dec 2026) | CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy were present, but **Strict-Transport-Security was missing**; HTML pages were also served with `Cache-Control: max-age=2592000` (30 days), so visitors could keep seeing an old page with new images (seen by the owner during deployment) | Root cause: the `<If>` condition for HTTPS did not match behind the InfinityFree proxy, and the host adds a 30-day cache to every file. Fix: HSTS (`max-age=86400`) is sent on every response — browsers ignore it over plain HTTP, so this is safe; `.html` files get `Cache-Control: no-cache`; CSS, JS and images are versioned by content hash (`?v=`), so a long cache for them is harmless. Re-run: 18/18; live headers re-checked by the owner | fixed |
 
 ![D-02 before: Russian header overflows at 768 px](img/defect-D02-ru-768.png){width=49%} ![D-02 after](img/after-D02-ru-768.png){width=49%}
 
@@ -421,7 +424,7 @@ Reviewer: Claude (Anthropic), model Claude Opus 5.5, read-only (working tree unc
 | RV-01 | High | `content/en.json:72` (+ ru, kk) | Personal website marked "Live" before deployment — false claim | **Accepted**: status "Launching in December 2026" until the public URL is verified | Text changed in 3 languages; to be set to "Live" only after hosted checks |
 | RV-02 | Medium | `content/en.json:49, 55` | Start year 2024 derived from the student ID; English major name and subject descriptions not checked against official sources | **Accepted**: checked by the owner against the official KBTU transcript (only course names used; grades not published) | Start year 2024 confirmed (first term Fall 2024–2025); English major corrected to "Computer Systems and Software", Kazakh to «Есептеу техникасы және бағдарламалық қамтамасыз ету»; completed and current subjects renamed to their official names in 3 languages; 18/18 tests pass |
 | RV-03 | Medium | `site.config.json:2` | Domain hard-coded before hosting exists (canonical, hreflang on 17 pages) | **Accepted**: URL set to `https://almazkurakov.infinityfree.me` in `site.config.json`, rebuilt | canonical/hreflang updated on all pages; 18/18 tests pass |
-| RV-04 | Medium | `src/.htaccess:11–17` | No HSTS header | **Corrected**: instead of a long HSTS (or preload) the header is sent only when the request is HTTPS (`<If>`), with `max-age=86400` (1 day), so a misconfigured host cannot lock visitors out; increase after hosted HTTPS is verified | `.htaccess` lines 17–19; to be confirmed with response headers on the public URL |
+| RV-04 | Medium | `src/.htaccess:11–17` | No HSTS header | **Corrected**: instead of a long HSTS (or preload) a short `max-age=86400` (1 day) is used, so a misconfigured host cannot lock visitors out for long; the first version sent it only for HTTPS requests (`<If>`), which did not match on InfinityFree (D-09), so it is now sent on every response (ignored by browsers over HTTP) | `.htaccess` lines 17–19; to be confirmed with response headers on the public URL |
 | RV-05 | Low | `scripts/build.mjs:79`, `src/.htaccess:16` | CSP allows `img-src data:` with no data images | **Accepted**: `img-src 'self'` in both | T15 passes |
 | RV-06 | Low | same | CSP defined in two places | Not addressed in this iteration (kept in the backlog) | — |
 | RV-07 | Low | `scripts/build.mjs:185–187`, `main.js:6, 103` | Field limits duplicated in HTML and JS | **Accepted**: JS reads the `maxlength` attribute; `LIMITS` removed | T09, T10 pass |
