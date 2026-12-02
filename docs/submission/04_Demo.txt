@@ -2,7 +2,7 @@ TSIS #01 — 04_Demo.txt
 Student: Kurakov Almaz
 Vibe-coding platform: Claude (Anthropic), model Claude Opus 5.5, claude.ai
 
-Public HTTPS URL: [to be added after deployment — planned https://24b031055.freedev.app]
+Public HTTPS URL: https://almazkurakov.infinityfree.me/
 Language pages:   /kk/  /ru/  /en/
 Repository:       https://github.com/123Almaz321/TSIS_for_SE
 Final commit:     [to be added — release tag v1.0]

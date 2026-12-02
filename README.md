@@ -2,7 +2,7 @@
 
 A static personal website in Kazakh, Russian and English, built through a documented vibe-coding workflow for Software Engineering, KBTU.
 
-- Public URL: https://24b031055.freedev.app (InfinityFree, HTTPS)
+- Public URL: https://almazkurakov.infinityfree.me (InfinityFree, HTTPS)
 - Vibe-coding assistant: Claude (Anthropic), model Claude Opus 5.5, claude.ai
 
 ## Structure

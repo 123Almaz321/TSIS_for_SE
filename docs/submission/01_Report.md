@@ -11,7 +11,7 @@ date: "December 2026"
 | --- | --- |
 | Student | Kurakov Almaz |
 | Vibe-coding platform | Claude (Anthropic), model Claude Opus 5.5, claude.ai |
-| Public URL | **to be added after deployment** (planned `https://24b031055.freedev.app`) |
+| Public URL | https://almazkurakov.infinityfree.me/ |
 | Repository | https://github.com/123Almaz321/TSIS_for_SE |
 | Release candidate commit | `e3acbbe` (final commit and tag recorded in `04_Demo.txt`) |
 | Languages | Kazakh, Russian, English (5 pages each + language chooser + 404) |
