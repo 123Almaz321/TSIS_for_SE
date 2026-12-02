@@ -3,7 +3,6 @@
 
   var LANGS = ['kk', 'ru', 'en'];
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-  var LIMITS = { name: 80, email: 120, message: 2000 };
 
   function storage(key, value) {
     try {
@@ -100,7 +99,8 @@
     function problemOf(field) {
       var value = field.value.trim();
       if (!value) return msg(field.id + '-required');
-      if (value.length > LIMITS[field.id]) return msg('too-long').replace('{max}', LIMITS[field.id]);
+      var max = Number(field.getAttribute('maxlength'));
+      if (max && value.length > max) return msg('too-long').replace('{max}', max);
       if (field.id === 'email' && !EMAIL.test(value)) return msg('email-invalid');
       if (field.id === 'message' && value.length < 10) return msg('message-short');
       return '';

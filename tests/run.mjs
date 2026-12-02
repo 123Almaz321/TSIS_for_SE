@@ -242,6 +242,7 @@ test('T11', 'Responsive: no horizontal scroll at 375/768/1280 px; mobile menu op
     const toggle = page.locator('.menu-toggle');
     if (w < 760) {
       assert(await toggle.isVisible(), `${w}px: menu button hidden`);
+      assert(await page.locator('.lang-switch').isVisible(), `${w}px: language switcher hidden behind the menu (RV-09)`);
       assert(await page.locator('.nav-list').isHidden(), `${w}px: nav visible before opening`);
       await toggle.click();
       assert(await page.locator('.nav-list').isVisible(), `${w}px: nav did not open`);

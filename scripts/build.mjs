@@ -46,8 +46,8 @@ function header(lang, page) {
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">${esc(c.site.menu)}</button>
     <div class="nav-wrap" id="site-nav">
       <nav aria-label="${esc(c.site.navLabel)}"><ul class="nav-list">${nav}</ul></nav>
-      <nav class="lang-switch" aria-label="${esc(c.site.langLabel)}"><ul>${langs}</ul></nav>
     </div>
+    <nav class="lang-switch" aria-label="${esc(c.site.langLabel)}"><ul>${langs}</ul></nav>
   </div>
 </header>`;
 }
@@ -76,8 +76,9 @@ function head({ lang, title, description, canonical, alternates, assets }) {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="light dark">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   ${canonical ? `<link rel="canonical" href="${esc(canonical)}">` : ''}
