@@ -124,7 +124,7 @@ ${cardList(p.cards, 'cards', (k) => `<h3><a href="${file(k.page)}">${esc(k.title
 </section>
 <section class="panel reveal" aria-labelledby="current-title">
   <h2 id="current-title">${esc(p.currentTitle)}</h2>
-  <p>${esc(p.current)}</p>
+  ${list(p.current)}
 </section>`;
   },
   projects(c) {

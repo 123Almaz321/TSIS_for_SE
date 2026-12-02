@@ -58,8 +58,8 @@
       { "name": "Web Development", "text": "HTML, CSS and TypeScript on the front end, server-side basics, and a team project with Angular and Django." },
       { "name": "Calculus 1 and 2", "text": "Limits, derivatives and integrals, their applications, and series." }
     ],
-    "currentTitle": "Currently studying",
-    "current": "Software Engineering; game development in Unity."
+    "currentTitle": "Currently studying · Fall 2026–2027",
+    "current": ["Software Engineering", "Unity Game Engine I", "Computer Architecture", "Differential Equations", "Foundations of Electrical Engineering I", "Philosophy"]
   },
   "projects": {
     "title": "Projects — Almaz Kurakov",
