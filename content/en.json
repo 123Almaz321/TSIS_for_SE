@@ -28,10 +28,11 @@
     "h1": "Almaz Kurakov",
     "lead": "Third-year student of Computer Systems and Software at Kazakh-British Technical University (KBTU), Almaty.",
     "text": "I am learning to build software for the web, for iOS and for games, and I am preparing for my first IT internship.",
-    "nowTitle": "Right now",
+    "nowTitle": "Right now · Fall 2026–2027",
     "now": [
       "Software Engineering course: requirements, design, testing and AI-assisted development.",
-      "Learning game development in Unity."
+      "Learning game development in Unity (Unity Game Engine I) and building my own game — tic-tac-toe with mini-games.",
+      "Also this term: computer architecture, differential equations, electrical engineering and philosophy. The full list is on the Education page."
     ],
     "cta1": "See my projects",
     "cta2": "Contact me",
