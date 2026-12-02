@@ -103,6 +103,7 @@ const renderers = {
   <p class="lead">${esc(p.lead)}</p>
   <p>${esc(p.text)}</p>
   <p class="actions"><a class="button" href="projects.html">${esc(p.cta1)}</a><a class="button button-ghost" href="contact.html">${esc(p.cta2)}</a></p>
+  <img class="hero-photo" src="../assets/img/photo.jpg" alt="${esc(p.photoAlt)}" width="828" height="425" decoding="async">
 </section>
 <section class="panel reveal" aria-labelledby="now-title">
   <h2 id="now-title">${esc(p.nowTitle)}</h2>

@@ -15,7 +15,7 @@
 | Privacy statement | Contact | ✓ | ✓ | ✓ | Almaz Kurakov |
 | Icons (menu, external link, initials logo) | all | — | — | — | Own inline SVG, created for this site |
 | Fonts | all | — | — | — | System fonts of the visitor's device; nothing downloaded |
-| Photographs | — | — | — | — | None published (see decision below) |
+| Photograph (photo edit, alt text) | Home | ✓ | ✓ | ✓ | Almaz Kurakov: own face only; cover text and branding cropped out; metadata removed (see decision below) |
 
 ## Classification of personal details
 | Detail | Class | Reason |
@@ -33,13 +33,13 @@
 | GitHub profile | Public | Owner's choice; contains only public repositories |
 
 ## Photo decision
-A stylised poster with the owner's face on a film-book cover was proposed. It was not published because the cover design belongs to its publisher (copyright) and the poster contains the faces of two other people without recorded permission. The site uses an initials logo instead. A plain photo taken by the owner can be added later on the Home page.
+A stylised poster made by the owner from a film-book cover was proposed. The first review assumed it showed two other people; the owner confirmed that all three faces are his own (face-swapped). Decision: only the top part with the three figures is published on the Home page. The cover's text, the author and editor names and the publisher's logo are cropped out, so the image carries no third-party names or branding and does not suggest any endorsement. The file is re-encoded (828×425 JPEG, 45 KB) with all metadata removed (no GPS, device or date). It has alt text in all three languages and is published with the owner's consent; the remaining risk is that the figures' costumes come from the original cover artwork (see risk table).
 
 ## Privacy and ethical risk assessment
 | Risk | Assessment | Control |
 | --- | --- | --- |
 | Oversharing | Medium: a public site is indexed and copied | Only the classes above marked Public are published; review before each release |
-| Copyright | Low after the photo decision | Only own text, own SVG icons, system fonts; reused code is MIT-licensed by the author |
+| Copyright | Low–medium | Own text, own SVG icons, system fonts, MIT code by the author; the Home photo is a cropped personal photo edit of a cover with all text and branding removed — replaced with a plain photo if a takedown request arrives |
 | False claims | Medium: AI text tends to exaggerate | No awards are listed because there are none; unfinished work is labelled "in progress"; subject descriptions checked by the owner |
 | Bias in generated text | Low–medium: AI may produce stereotyped or overly promotional language, or unnatural Kazakh | Plain factual tone; owner reviews all three languages; no comparisons with other people |
 | Account security | Medium: hosting, GitHub and email accounts control the site | Strong unique passwords and 2FA on GitHub and email; no passwords in the repository or report; FTP password only in the hosting panel |

@@ -245,6 +245,15 @@ main:focus {
   max-width: 44rem;
 }
 
+.hero-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 1.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--line);
+}
+
 .eyebrow {
   color: var(--accent);
   font-weight: 700;
