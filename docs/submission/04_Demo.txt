@@ -3,14 +3,16 @@ Student: Kurakov Almaz
 Vibe-coding platform: Claude (Anthropic), model Claude Opus 5.5, claude.ai
 
 Public HTTPS URL: https://almazkurakov.infinityfree.me/
-Language pages:   /kk/  /ru/  /en/
+Language pages:   https://almazkurakov.infinityfree.me/kk/
+                  https://almazkurakov.infinityfree.me/ru/
+                  https://almazkurakov.infinityfree.me/en/
 Repository:       https://github.com/123Almaz321/TSIS_for_SE
-Final commit:     [to be added — release tag v1.0]
-Launch date:      [to be added]
+Final commit:     FINAL_COMMIT (tag v1.0)
+Launch date:      2 December 2026
 Test credentials: none — the site has no login.
 
 Known limitations:
-- Automated tests ran in the Chromium engine only (Firefox and WebKit not installed in the test environment); other browsers checked manually.
-- The contact form does not send email itself: it opens the visitor's email app (InfinityFree free hosting has no PHP mail). The email address is shown as a fallback.
-- InfinityFree may ignore some .htaccess security headers; the same Content-Security-Policy is also set in every page.
-- The free subdomain and free SSL depend on the InfinityFree service.
+- Automated tests ran in the Chromium engine only (Firefox and WebKit are not installed in the test environment). Live checks were done in Chrome on Windows and Chrome on Android (Pixel 9 Pro); Firefox and Safari were not checked.
+- The contact form does not send email itself: it opens the visitor's email app (the free hosting has no server-side mail). The email address is also shown as a fallback.
+- InfinityFree shows a JavaScript bot check to non-browser clients and sets one technical cookie (__test); the site itself sets no cookies. Automated tools cannot read the live site.
+- The free subdomain, free SSL certificate and traffic limits depend on InfinityFree.

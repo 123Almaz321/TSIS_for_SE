@@ -71,7 +71,7 @@
     "techLabel": "Technologies",
     "statusLabel": "Status",
     "items": [
-      { "title": "Personal website", "text": "This website in three languages, built through a documented vibe-coding process: requirements, design, AI-assisted coding, testing and deployment.", "tech": ["HTML", "CSS", "JavaScript", "Node.js"], "status": "Launching in December 2026" },
+      { "title": "Personal website", "text": "This website in three languages, built through a documented vibe-coding process: requirements, design, AI-assisted coding, testing and deployment.", "tech": ["HTML", "CSS", "JavaScript", "Node.js"], "status": "Live since December 2026" },
       { "title": "Smart Campus Room Availability Checker", "text": "Software Engineering coursework: checks whether a room is free using booking rules (overlaps, blocked rooms, time limits). Built in Bolt.new, rebuilt in plain JavaScript and compared with a low-code version in Appsmith.", "tech": ["React", "TypeScript", "Vitest", "JavaScript", "Appsmith"], "status": "Completed (coursework)" },
       { "title": "Team web application", "text": "A university group project: a web application with an Angular front end and a Django back end, built and presented as a team with the help of AI coding assistants.", "tech": ["Angular", "TypeScript", "Django"], "status": "Completed" },
       { "title": "Tic-tac-toe with mini-games", "text": "A Unity game for two players on one computer: before each move the players compete in a mini-game, and the winner places the mark. The base game works; the mini-games (a timing button and basketball) are being built.", "tech": ["Unity", "C#"], "status": "In progress" }
@@ -131,7 +131,7 @@
     "success": "Your email app should open now. If nothing happens, write to a_kurakov@kbtu.kz.",
     "privacyTitle": "Privacy",
     "privacy": [
-      "This website does not use cookies, analytics or trackers.",
+      "This website does not use cookies, analytics or trackers. The free hosting (InfinityFree) sets one technical cookie, __test, only to check that the visitor is a browser and not a bot.",
       "It does not load anything from other websites.",
       "Your browser remembers only the language you chose (in localStorage).",
       "The contact form does not send or store data; your own email app sends the message.",

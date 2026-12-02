@@ -13,9 +13,9 @@ date: "December 2026"
 | Vibe-coding platform | Claude (Anthropic), model Claude Opus 5.5, claude.ai |
 | Public URL | https://almazkurakov.infinityfree.me/ |
 | Repository | https://github.com/123Almaz321/TSIS_for_SE |
-| Release candidate commit | `e3acbbe` (final commit and tag recorded in `04_Demo.txt`) |
+| Release | tag `v1.0` (commit recorded in `04_Demo.txt`); launched 2 December 2026 |
 | Languages | Kazakh, Russian, English (5 pages each + language chooser + 404) |
-| Tests | 18 automated tests, **18 / 18 passed** (run 7, Chromium); 7 defects found and fixed |
+| Tests | 18 automated tests, **18 / 18 passed** (final run, Chromium); 9 defects found and fixed; user test with a classmate on a real phone; live checks on the public URL |
 | Engineering trail | requirements and design committed before code (`a7ccfc7`) → first output (`v0.1-first-output`) → testing → debugging → refactoring → agentic review |
 
 # 1. Requirements baseline and Agile plan (T1)
@@ -122,7 +122,7 @@ No supervision meetings with the teacher were held for this TSIS, so no teacher 
 | Iteration | Done | Changes after review |
 | --- | --- | --- |
 | 1 — First usable version (2 Dec) | Requirements, privacy review, design, UML, site in 3 languages, first output tagged `v0.1-first-output` | D-01 found on the first screenshot and fixed |
-| 2 — Quality and launch (2 Dec →) | 18 tests, D-02…D-07 fixed, refactoring R-01…R-08, agentic review (5 accepted, 1 corrected, 1 rejected), deployment | "Live" claim removed until launch (RV-01); mobile language switcher visible (RV-09); stricter CSP (RV-05) |
+| 2 — Quality and launch (2 Dec →) | 18 tests, D-02…D-07 fixed, refactoring R-01…R-08, agentic review (7 accepted, 1 corrected, 1 rejected), facts checked against the transcript, deployment and live checks | "Live" claim removed until launch (RV-01); mobile language switcher visible (RV-09); stricter CSP (RV-05) |
 
 # 2. Content, privacy and ethics (T2)
 
@@ -276,11 +276,11 @@ Every page exists in `/kk/`, `/ru/` and `/en/` with:
 - translated navigation, headings, buttons, form labels and validation messages;
 - translated `<title>`, meta description, `lang` attribute and `hreflang` alternates.
 
-The switcher on every page (and in the footer) opens the same page in the other language (test T03: 30 switches). The chosen language is remembered for the root address (T05). Pages are UTF-8; Kazakh letters (ә, ғ, қ, ң, ө, ұ, ү, һ, і) render correctly in tests (T04). They must also be checked on the deployed site.
+The switcher on every page (and in the footer) opens the same page in the other language (test T03: 30 switches). The chosen language is remembered for the root address (T05). Pages are UTF-8; Kazakh letters (ә, ғ, қ, ң, ө, ұ, ү, һ, і) render correctly in tests (T04) and on the deployed site (Section 8).
 
 The build fails if the three content files do not have identical keys, so nothing can stay untranslated by accident.
 
-**Translation review:** the owner reviews the Kazakh and Russian texts before launch (see Section 8). Terminology is kept consistent, for example «Есептеу техникасы және бағдарламалық қамтамасыз ету» / «Вычислительная техника и программное обеспечение» / "Computer Systems and Software" (official names from the transcript).
+**Translation review:** the owner read the Kazakh and Russian pages on the deployed site; course and major names are taken from his official transcript in each language. Terminology is kept consistent, for example «Есептеу техникасы және бағдарламалық қамтамасыз ету» / «Вычислительная техника и программное обеспечение» / "Computer Systems and Software" (official names from the transcript).
 
 ![Home — Kazakh](img/home-kk-desktop.png){width=49%} ![Home — Russian](img/home-ru-desktop.png){width=49%}
 
@@ -338,13 +338,12 @@ Command: `npm test` (builds `dist/`, serves it on a local server, runs `tests/ru
 | AC-09 Skip link, focus, labels, alt, `lang` | NFR-03, US-07 | T12, T13, T18 | Fail in run 1 (D-03) → **Pass** in run 3 |
 | AC-10 Privacy statement; no cookies, analytics or third-party requests | FR-10, NFR-04, US-08 | T15 | Pass |
 | FR-11 404 page | FR-11 | T14 | Pass |
-| NFR-05 Security (CSP, no inline code, HTTPS rules) | NFR-05 | T15 | Pass locally; live headers and HTTPS to be checked on the deployed site |
+| NFR-05 Security (CSP, no inline code, HTTPS rules) | NFR-05 | T15 + live header check | Pass locally; on the deployed site HSTS was missing (D-09) → **Pass** after the fix |
 | NFR-07 Maintainability (content parity) | NFR-07 | T16 | Fail in run 1 (test defect D-04) → **Pass** in run 3 |
 | Graceful failure | NFR-05 | T17, T18 | Pass |
 
 ### Not yet executed
 - Firefox and WebKit runs (browsers not installed).
-- Deployed-site checks: HTTPS, real security headers, Kazakh/Cyrillic on the host, every page and asset on the public URL.
 
 ## Defect log
 
@@ -370,12 +369,12 @@ Command: `npm test` (builds `dist/`, serves it on a local server, runs `tests/ru
 ## Security and dependability review
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | `.htaccess` redirects HTTP → HTTPS behind the InfinityFree proxy; HSTS for 1 day only over HTTPS (RV-04) | to be confirmed on the public URL |
+| HTTPS | Free SSL certificate; `.htaccess` redirects HTTP → HTTPS behind the InfinityFree proxy; HSTS for 1 day (RV-04, D-09) | live response headers (Section 8) |
 | Input validation | Contact form: required fields, email pattern, length limits from `maxlength`, messages in 3 languages; input never inserted as HTML; mailto parameters URL-encoded | T09, T10 |
 | Output safety | All text escaped by `esc()` in the build; no `innerHTML`, `eval`, inline scripts or inline styles; CSP `default-src 'self'` | T15, review |
 | Secret handling | No secrets exist; no passwords in repository or report; hosting/FTP credentials only in the hosting panel | review grep |
 | Authentication | Not used: nothing private is published (documented exclusion) | `01_requirements.md` |
-| Privacy | No cookies, analytics or third-party requests; only `localStorage.lang` | T15 |
+| Privacy | The site sets no cookies and makes no analytics or third-party requests; only `localStorage.lang`. The host adds one anti-bot cookie `__test`, disclosed in the privacy text | T15, live check |
 | Graceful failure | Works without JavaScript; custom 404; reveal animation cannot hide content | T14, T17, T18 |
 | Backup of source files | Git history on GitHub + local clone + release archive (`site-upload.zip`) | repository |
 
@@ -421,10 +420,10 @@ Reviewer: Claude (Anthropic), model Claude Opus 5.5, read-only (working tree unc
 
 | ID | Severity | File:line (at review) | Finding | Owner decision | Verification after decision |
 | --- | --- | --- | --- | --- | --- |
-| RV-01 | High | `content/en.json:72` (+ ru, kk) | Personal website marked "Live" before deployment — false claim | **Accepted**: status "Launching in December 2026" until the public URL is verified | Text changed in 3 languages; to be set to "Live" only after hosted checks |
+| RV-01 | High | `content/en.json:72` (+ ru, kk) | Personal website marked "Live" before deployment — false claim | **Accepted**: status "Launching in December 2026" until the public URL is verified | Text changed in 3 languages; after the live checks on 2 Dec 2026 (Section 8 of the report) set to "Live since December 2026" / «Опубликован в декабре 2026» / «2026 жылғы желтоқсаннан бастап жарияланған» |
 | RV-02 | Medium | `content/en.json:49, 55` | Start year 2024 derived from the student ID; English major name and subject descriptions not checked against official sources | **Accepted**: checked by the owner against the official KBTU transcript (only course names used; grades not published) | Start year 2024 confirmed (first term Fall 2024–2025); English major corrected to "Computer Systems and Software", Kazakh to «Есептеу техникасы және бағдарламалық қамтамасыз ету»; completed and current subjects renamed to their official names in 3 languages; 18/18 tests pass |
 | RV-03 | Medium | `site.config.json:2` | Domain hard-coded before hosting exists (canonical, hreflang on 17 pages) | **Accepted**: URL set to `https://almazkurakov.infinityfree.me` in `site.config.json`, rebuilt | canonical/hreflang updated on all pages; 18/18 tests pass |
-| RV-04 | Medium | `src/.htaccess:11–17` | No HSTS header | **Corrected**: instead of a long HSTS (or preload) a short `max-age=86400` (1 day) is used, so a misconfigured host cannot lock visitors out for long; the first version sent it only for HTTPS requests (`<If>`), which did not match on InfinityFree (D-09), so it is now sent on every response (ignored by browsers over HTTP) | `.htaccess` lines 17–19; to be confirmed with response headers on the public URL |
+| RV-04 | Medium | `src/.htaccess:11–17` | No HSTS header | **Corrected**: instead of a long HSTS (or preload) a short `max-age=86400` (1 day) is used, so a misconfigured host cannot lock visitors out for long; the first version sent it only for HTTPS requests (`<If>`), which did not match on InfinityFree (D-09), so it is now sent on every response (ignored by browsers over HTTP) | live response header `Strict-Transport-Security: max-age=86400` seen by the owner after D-09 |
 | RV-05 | Low | `scripts/build.mjs:79`, `src/.htaccess:16` | CSP allows `img-src data:` with no data images | **Accepted**: `img-src 'self'` in both | T15 passes |
 | RV-06 | Low | same | CSP defined in two places | Not addressed in this iteration (kept in the backlog) | — |
 | RV-07 | Low | `scripts/build.mjs:185–187`, `main.js:6, 103` | Field limits duplicated in HTML and JS | **Accepted**: JS reads the `maxlength` attribute; `LIMITS` removed | T09, T10 pass |
@@ -439,49 +438,59 @@ Tests after the changes: run 6 — **18 / 18** (`docs/evidence/tests/run-6-outpu
 
 # 8. Deployment and launch (T8)
 
-**To be completed after deployment:**
-
-- InfinityFree account and free subdomain;
-- upload of `dist/` contents to `htdocs`;
-- public HTTPS URL;
-- hosted checks of every language, navigation path, asset, form and mobile layout;
-- response headers;
-- final commit and tag `v1.0`, launch date, screenshots, hosting limitations.
-
-| Hosted check | Result |
+| Item | Value |
 | --- | --- |
-| HTTPS opens, HTTP redirects to HTTPS | pending |
-| 15 pages × 3 languages open, no broken assets | pending |
-| Kazakh and Cyrillic characters display correctly | pending |
-| Mobile layout on a real phone | pending |
-| Contact form opens the email app | pending |
-| Security headers present (CSP, X-Content-Type-Options, HSTS) | pending |
+| Hosting | InfinityFree free plan; nothing purchased |
+| Public URL | https://almazkurakov.infinityfree.me/ (free subdomain, free SSL certificate) |
+| Launch date | 2 December 2026 |
+| Release | tag `v1.0` in the repository; commit recorded in `04_Demo.txt` |
+| Upload method | `npm test` (builds `dist/` and runs 18 tests) → contents of `dist/` packed as `site-upload.zip` → InfinityFree File Manager, *Upload & Unzip* into `htdocs` (host placeholder files removed) |
+
+**Problems during deployment and what was done:**
+
+- **Wrong folder uploaded.** The first upload put the whole repository folder into `htdocs`, which would have published all documentation and tests. It was deleted; only the contents of `dist/` are on the host.
+- **Old and new files mixed.** After re-uploading, the browser showed new pages with the old image and old stylesheet, so the photo was stretched and had no frame. CSS, JS and image addresses now carry a content hash (`style.css?v=…`), so a page can never load an older asset.
+- **Host headers (D-09).** The owner's DevTools check showed that HSTS was missing and that the host caches HTML for 30 days. Both were fixed in `.htaccess` and re-checked on the live site.
+
+| Hosted check (owner: Chrome on Windows, DevTools; classmate: Pixel 9 Pro, Chrome) | Result |
+| --- | --- |
+| HTTPS opens with a valid certificate (padlock) | Pass |
+| HTTP redirects to HTTPS | REDIRECT_RESULT |
+| Every page in KK / RU / EN opens; no broken assets | Pass — all requests 200, no console errors (Network and Console panels) |
+| Kazakh and Cyrillic characters display correctly | Pass |
+| Mobile layout on a real phone | Pass — Pixel 9 Pro (user test) and DevTools at 400 px |
+| Contact form: empty form shows errors, filled form opens the email app | Pass — Pixel 9 Pro (user test) |
+| Security headers | Pass after D-09: `Content-Security-Policy`, `Strict-Transport-Security: max-age=86400`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy` |
+| Caching | Pass after D-09: HTML `Cache-Control: no-cache`; assets versioned |
+| Cookies | The site sets none; the host sets one technical cookie `__test` (anti-bot check), now stated in the privacy text |
+
+**Hosting limitations:**
+
+- The free subdomain and SSL certificate depend on InfinityFree.
+- The host shows a JavaScript bot check to non-browser clients, so automated tools (and the AI assistant) cannot read the live site; the live checks above were done by people in a browser.
+- There is no server-side email: the form opens the visitor's email app.
+- The free plan has daily traffic limits.
+
+![Home page after launch (dark mode)](img/home-ru-desktop.png){width=80%}
 
 # 9. Reflection
 
-*(draft — to be finalised after launch)*
+My first prompt was short and vague: "do it like Practice 12". The assistant did not start generating a website from that. It first asked for the facts the brief requires: school, subjects, hobbies, achievements, plans and a safe contact. That changed how I saw the task. A personal website is not mainly a coding task: the content has to be true, and only I can supply it. Because I answered "no achievements", the site shows none, and my unfinished Unity game is labelled "in progress".
 
-My first prompt was short and vague: "do it like Practice 12". The assistant did not start generating a website from that. It first asked for the facts the brief requires: school, completed subjects, hobbies, achievements, plans and a safe contact. That was the first change in my thinking. A personal website is not mainly a coding task: the content has to be true, and only I can supply it. When I answered "no achievements", the site does not invent any. When I gave unfinished work, it is labelled "in progress". I also asked to publish a poster with my face on a film-book cover. It was not published, because the cover design belongs to a publisher and the poster shows two other people. I accepted that, because the brief checks copyright and permission.
+The second change was the order of work. Requirements, the privacy classification and the design were committed before any code (`a7ccfc7`), and the first generated version is tagged `v0.1-first-output`, so the way from the first output to the release can be checked in the repository.
 
-The second change was the order of work. The requirements (11 functional, 8 non-functional, 8 user stories with acceptance criteria), the privacy classification and the design were committed before any code (`a7ccfc7`). The first generated version is tagged `v0.1-first-output`, so the difference between the first output and the release can be checked in the repository.
+Testing showed me that generated code is not finished code. The first run passed 15 of 18 tests. The Russian menu overflowed at tablet width, the Education page skipped a heading level, and one test was itself wrong. Fixing these revealed more problems, and one of them (wrapped header labels) was visible only on a screenshot. Tests and looking at the page complement each other. The refactoring step taught me to prove "behaviour unchanged": all generated pages were byte-identical before and after.
 
-What I verified, and how. 18 automated tests check navigation, language switching on all 15 pages, language memory, metadata, links, the form in three languages, responsive layouts, accessibility basics, contrast, the 404 page, the CSP and the absence of external requests. The first run passed 15 of 18. The failures were real:
+The agentic review was the most useful exchange. It found that the site called itself "Live" before it existed, and that some facts had been written by the AI and never confirmed by me. Later I checked them against my official transcript. The English name of my major was wrong ("Computer Engineering and Software" instead of "Computer Systems and Software"), and the Kazakh name had a wrong word. I also replaced the AI's subject names with the official ones in all three languages. Without that check the site would have published an invented fact about me.
 
-- the Russian navigation overflowed the screen at tablet width;
-- the Education page skipped a heading level;
-- one test was itself wrong, because it treated the allowed subdomain as private data.
+Launch was where I made my own mistakes. First I uploaded the whole repository folder into `htdocs`, which would have published all the documentation; it was removed and only the built site was uploaded. Then my browser showed new pages with old images, so the layout looked broken. In the response headers I found that the host caches every file for 30 days and that the HSTS rule never fired behind the InfinityFree proxy (D-09). Both were fixed. Every asset now has a version in its address, and HTML is not cached. I also learned that the host sets its own anti-bot cookie, so the privacy statement now says so instead of claiming "no cookies" in general.
 
-Fixing them revealed two more problems, a print-mode transition and wrapped header labels. The last one was found on a screenshot, not by a test. That showed me that tests and visual checks complement each other.
+About the photo: at first it was left out, because the poster seemed to show two other people. In fact all three faces are mine. I chose to publish it as a parody. The report records the remaining copyright risk, and the photo can be replaced at once if needed.
 
-The refactoring step taught me how to prove "behaviour unchanged": all 17 generated pages were byte-identical before and after. The computed styles of 8 220 elements matched. When the first style comparison differed, comparing the old code with itself showed the comparison method was flaky, not the code.
+A classmate tested the public site on a Pixel 9 Pro and completed every task without problems. Remaining limitations:
 
-The agentic review was the most useful exchange. It found that my site already called itself "Live" before it was deployed, and that some facts had been written by the AI and never confirmed by me: the start year, the English name of my major and the subject descriptions. I accepted five findings and changed one: HSTS only over HTTPS and for one day, because a long HSTS on free hosting could lock visitors out. I rejected one: tracking `dist/` in git is intentional, because it is the exact release.
+- automated tests ran only in Chromium;
+- the form depends on the visitor's email app;
+- automated tools cannot read the site because of the host's bot check.
 
-Remaining limitations:
-
-- only the Chromium engine was tested automatically;
-- the contact form depends on the visitor's email app;
-- InfinityFree may ignore some security headers;
-- the Kazakh texts still need my careful review.
-
-The next improvement is to keep the Content-Security-Policy in one place instead of two (RV-06). After that, the email address should be generated into the texts (RV-08).
+The next improvements are to keep the Content-Security-Policy in one place (RV-06) and to generate the email address into the texts (RV-08).
