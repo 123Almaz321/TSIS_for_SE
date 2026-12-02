@@ -1,0 +1,14 @@
+{
+  "name": "almaz-kurakov-personal-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Three-language personal website of Almaz Kurakov (TSIS #01, Software Engineering, KBTU)",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node tests/run.mjs"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": { "playwright": "1.63.0" },
+  "license": "MIT"
+}
