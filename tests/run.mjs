@@ -138,7 +138,7 @@ test('T06', 'Education: KBTU, major, Lyceum No. 166 and at least 7 completed sub
     assert(/KBTU|КБТУ|ҚБТУ/.test(text), `${l}: KBTU missing`);
     assert(/166/.test(text), `${l}: Lyceum 166 missing`);
     const names = await page.locator('#subjects-title + .cards h3').allInnerTexts();
-    const count = names.reduce((n, s) => n + (/(and|и|және) 2/.test(s) ? 2 : 1), 0);
+    const count = names.reduce((n, s) => n + (/(and|и|және) (2|II)(\s|$)/.test(s) ? 2 : 1), 0);
     assert(count >= 7, `${l}: only ${count} subjects`);
   }
 });

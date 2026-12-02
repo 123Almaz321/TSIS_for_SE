@@ -5,8 +5,8 @@ Reviewer: Claude (Anthropic), model Claude Opus 5.5, read-only (working tree unc
 | ID | Severity | File:line (at review) | Finding | Owner decision | Verification after decision |
 | --- | --- | --- | --- | --- | --- |
 | RV-01 | High | `content/en.json:72` (+ ru, kk) | Personal website marked "Live" before deployment — false claim | **Accepted**: status "Launching in December 2026" until the public URL is verified | Text changed in 3 languages; to be set to "Live" only after hosted checks |
-| RV-02 | Medium | `content/en.json:49, 55` | Start year 2024 derived from the student ID; English major name and subject descriptions not checked against official sources | **Pending owner verification** (only the owner can check the transcript / syllabus) | — |
-| RV-03 | Medium | `site.config.json:2` | Domain hard-coded before hosting exists (canonical, hreflang on 17 pages) | **Accepted**, applied when the real subdomain is known | — |
+| RV-02 | Medium | `content/en.json:49, 55` | Start year 2024 derived from the student ID; English major name and subject descriptions not checked against official sources | **Accepted**: checked by the owner against the official KBTU transcript (only course names used; grades not published) | Start year 2024 confirmed (first term Fall 2024–2025); English major corrected to "Computer Systems and Software", Kazakh to «Есептеу техникасы және бағдарламалық қамтамасыз ету»; completed and current subjects renamed to their official names in 3 languages; 18/18 tests pass |
+| RV-03 | Medium | `site.config.json:2` | Domain hard-coded before hosting exists (canonical, hreflang on 17 pages) | **Accepted**: URL set to `https://almazkurakov.infinityfree.me` in `site.config.json`, rebuilt | canonical/hreflang updated on all pages; 18/18 tests pass |
 | RV-04 | Medium | `src/.htaccess:11–17` | No HSTS header | **Corrected**: instead of a long HSTS (or preload) the header is sent only when the request is HTTPS (`<If>`), with `max-age=86400` (1 day), so a misconfigured host cannot lock visitors out; increase after hosted HTTPS is verified | `.htaccess` lines 17–19; to be confirmed with response headers on the public URL |
 | RV-05 | Low | `scripts/build.mjs:79`, `src/.htaccess:16` | CSP allows `img-src data:` with no data images | **Accepted**: `img-src 'self'` in both | T15 passes |
 | RV-06 | Low | same | CSP defined in two places | Not addressed in this iteration (kept in the backlog) | — |
@@ -16,6 +16,6 @@ Reviewer: Claude (Anthropic), model Claude Opus 5.5, read-only (working tree unc
 | RV-10 | Low | `style.css:20` | No `color-scheme`, form controls stay light in dark mode | **Accepted**: `color-scheme: light dark` in `:root` and `<meta name="color-scheme">` | visual check; T13 contrast passes |
 | RV-11 | Low | `dist/` in git, no lockfile | Build output tracked with sources | **Rejected**: `dist/` is tracked on purpose — it is exactly the release uploaded to InfinityFree and makes the submitted release reviewable without running Node; documented in README. `npm test` always rebuilds it before testing, so a stale `dist/` is caught | — |
 
-Summary: 5 accepted (RV-01, RV-05, RV-07, RV-09, RV-10) + RV-03 accepted for the release build, 1 corrected (RV-04), 1 rejected (RV-11), 1 pending owner check (RV-02), 2 kept in the backlog (RV-06, RV-08).
+Summary: 7 accepted (RV-01, RV-02, RV-03, RV-05, RV-07, RV-09, RV-10), 1 corrected (RV-04), 1 rejected (RV-11), 2 kept in the backlog (RV-06, RV-08).
 
 Tests after the changes: run 6 — **18 / 18** (`docs/evidence/tests/run-6-output.txt`).
