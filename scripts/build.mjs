@@ -1,10 +1,12 @@
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const config = JSON.parse(readFileSync(join(root, 'site.config.json'), 'utf8'));
 const dist = join(root, 'dist');
+const asset = (p) => `${p}?v=${createHash('sha256').update(readFileSync(join(root, 'src', p))).digest('hex').slice(0, 8)}`;
 const content = Object.fromEntries(
   config.languages.map((l) => [l, JSON.parse(readFileSync(join(root, 'content', `${l}.json`), 'utf8'))])
 );
@@ -86,9 +88,9 @@ function head({ lang, title, description, canonical, alternates, assets }) {
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:type" content="website">
-  <link rel="icon" href="${assets}assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="${assets}assets/css/style.css">
-  <script src="${assets}assets/js/main.js" defer></script>
+  <link rel="icon" href="${assets}${asset('assets/img/favicon.svg')}" type="image/svg+xml">
+  <link rel="stylesheet" href="${assets}${asset('assets/css/style.css')}">
+  <script src="${assets}${asset('assets/js/main.js')}" defer></script>
 </head>`;
 }
 
@@ -105,7 +107,7 @@ const renderers = {
   <p class="actions"><a class="button" href="projects.html">${esc(p.cta1)}</a><a class="button button-ghost" href="contact.html">${esc(p.cta2)}</a></p>
 </section>
 <figure class="photo-frame">
-  <img src="../assets/img/photo.jpg" alt="${esc(p.photoAlt)}" width="720" height="1113" decoding="async">
+  <img src="../${asset('assets/img/photo.jpg')}" alt="${esc(p.photoAlt)}" width="720" height="1113" decoding="async">
 </figure>
 <section class="panel reveal" aria-labelledby="now-title">
   <h2 id="now-title">${esc(p.nowTitle)}</h2>
