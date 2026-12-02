@@ -455,7 +455,7 @@ Tests after the changes: run 6 — **18 / 18** (`docs/evidence/tests/run-6-outpu
 | Hosted check (owner: Chrome on Windows, DevTools; classmate: Pixel 9 Pro, Chrome) | Result |
 | --- | --- |
 | HTTPS opens with a valid certificate (padlock) | Pass |
-| HTTP redirects to HTTPS | REDIRECT_RESULT |
+| HTTP redirects to HTTPS | Pass — `http://almazkurakov.infinityfree.me` typed by hand opens the HTTPS site with the padlock |
 | Every page in KK / RU / EN opens; no broken assets | Pass — all requests 200, no console errors (Network and Console panels) |
 | Kazakh and Cyrillic characters display correctly | Pass |
 | Mobile layout on a real phone | Pass — Pixel 9 Pro (user test) and DevTools at 400 px |
