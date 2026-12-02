@@ -5,7 +5,7 @@ Command: `npm test` (builds `dist/`, serves it on a local server, runs `tests/ru
 
 **Result: 15 / 18 passed in Chromium.** Firefox and WebKit were **not run**: their Playwright builds are not installed in the test environment, and no network was available to install them. Cross-browser checks on the deployed site are planned manually (Chrome, Firefox and Safari or a phone browser).
 
-| Test | What it checks | Engine | Result |
+| Test | What it checks | Engine | Result (run 1) |
 | --- | --- | --- | --- |
 | T01 | Every nav link on 15 pages points to the right page; current page marked; clicks open pages | Chromium | PASS |
 | T02 | Name, university, major and goal on the first screen at 1280 px and 375 px, 3 languages | Chromium | PASS |
@@ -26,8 +26,12 @@ Command: `npm test` (builds `dist/`, serves it on a local server, runs `tests/ru
 | T17 | Without JavaScript: root chooser, navigation and content visible | Chromium | PASS |
 | T18 | Reduced motion and print show all content (regression test for D-01) | Chromium | PASS |
 
+## Run 2 and run 3 — after fixing D-02, D-03, D-04
+- Run 2: 17 / 18 — D-02, D-03, D-04 fixed; T18 failed (new defect D-05, timing-dependent). Output: `run-2-output.txt`.
+- Run 3: **18 / 18 passed, three consecutive runs** after fixing D-05. Output: `run-3-output.txt`, results: `results-run-3.json`.
+
 ## Traceability: acceptance criteria → tests → result
-| Acceptance criterion | Requirement / story | Tests | Result (run 1) |
+| Acceptance criterion | Requirement / story | Tests | Result |
 | --- | --- | --- | --- |
 | AC-01 First screen shows name, university, major, goal | FR-01, US-01 | T01, T02 | Pass |
 | AC-02 Same page opens in chosen language with `lang`, navigation, metadata | FR-02, US-02 | T03, T04 | Pass |
@@ -36,12 +40,12 @@ Command: `npm test` (builds `dist/`, serves it on a local server, runs `tests/ru
 | AC-05 Projects show technologies and status; links work and are safe | FR-06, US-04 | T07, T08 | Pass |
 | AC-06 Invalid form input → error in current language, nothing opened | FR-09, US-05 | T09 | Pass |
 | AC-07 Valid form → email app with pre-filled message | FR-09, US-05 | T10 | Pass (mailto link generated; opening a real email app checked manually) |
-| AC-08 375 px: no horizontal scroll, menu button works | NFR-01, US-06 | T11 | **Fail at 768 px (ru)** — D-02 |
-| AC-09 Skip link, focus, labels, alt, `lang` | NFR-03, US-07 | T12, T13 | **Fail (heading order)** — D-03 |
+| AC-08 375 px: no horizontal scroll, menu button works | NFR-01, US-06 | T11 | Fail in run 1 (D-02) → **Pass** in run 3 |
+| AC-09 Skip link, focus, labels, alt, `lang` | NFR-03, US-07 | T12, T13, T18 | Fail in run 1 (D-03) → **Pass** in run 3 |
 | AC-10 Privacy statement; no cookies, analytics or third-party requests | FR-10, NFR-04, US-08 | T15 | Pass |
 | FR-11 404 page | FR-11 | T14 | Pass |
 | NFR-05 Security (CSP, no inline code, HTTPS rules) | NFR-05 | T15 | Pass locally; live headers and HTTPS to be checked on the deployed site |
-| NFR-07 Maintainability (content parity) | NFR-07 | T16 | **Fail (test defect)** — D-04 |
+| NFR-07 Maintainability (content parity) | NFR-07 | T16 | Fail in run 1 (test defect D-04) → **Pass** in run 3 |
 | Graceful failure | NFR-05 | T17, T18 | Pass |
 
 ## Not yet executed

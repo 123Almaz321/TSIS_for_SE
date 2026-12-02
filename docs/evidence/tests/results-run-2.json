@@ -1,0 +1,168 @@
+{
+  "date": "2026-12-02T14:54:52.126Z",
+  "summary": "17/18 passed · engines run: chromium · not run: firefox, webkit (browser not installed)",
+  "results": [
+    {
+      "engine": "chromium",
+      "id": "T01",
+      "title": "Navigation: every nav link opens the right page and marks it current",
+      "ac": "AC-01, FR-01, NFR-02",
+      "status": "PASS",
+      "error": "",
+      "ms": 2850
+    },
+    {
+      "engine": "chromium",
+      "id": "T02",
+      "title": "Home: name, university, major and goal visible on the first screen (1280 and 375 px)",
+      "ac": "AC-01, US-01",
+      "status": "PASS",
+      "error": "",
+      "ms": 524
+    },
+    {
+      "engine": "chromium",
+      "id": "T03",
+      "title": "Language switcher keeps the same page and changes lang, navigation and headings",
+      "ac": "AC-02, FR-02, US-02",
+      "status": "PASS",
+      "error": "",
+      "ms": 4590
+    },
+    {
+      "engine": "chromium",
+      "id": "T04",
+      "title": "Metadata: translated title and description, UTF-8, hreflang alternates on every page",
+      "ac": "AC-02, NFR-07",
+      "status": "PASS",
+      "error": "",
+      "ms": 1312
+    },
+    {
+      "engine": "chromium",
+      "id": "T05",
+      "title": "Language memory and browser-language fallback on the root address",
+      "ac": "AC-03, FR-03",
+      "status": "PASS",
+      "error": "",
+      "ms": 541
+    },
+    {
+      "engine": "chromium",
+      "id": "T06",
+      "title": "Education: KBTU, major, Lyceum No. 166 and at least 7 completed subjects in every language",
+      "ac": "AC-04, FR-04, FR-05",
+      "status": "PASS",
+      "error": "",
+      "ms": 256
+    },
+    {
+      "engine": "chromium",
+      "id": "T07",
+      "title": "Projects: technologies and status on every card; external links are safe",
+      "ac": "AC-05, FR-06",
+      "status": "PASS",
+      "error": "",
+      "ms": 312
+    },
+    {
+      "engine": "chromium",
+      "id": "T08",
+      "title": "Links and assets: every internal link, stylesheet, script and icon on all pages resolves",
+      "ac": "AC-05, Definition of done",
+      "status": "PASS",
+      "error": "",
+      "ms": 589
+    },
+    {
+      "engine": "chromium",
+      "id": "T09",
+      "title": "Contact form: empty, invalid email and short message show errors in the page language",
+      "ac": "AC-06, FR-09, NFR-03",
+      "status": "PASS",
+      "error": "",
+      "ms": 1409
+    },
+    {
+      "engine": "chromium",
+      "id": "T10",
+      "title": "Contact form: valid input prepares a mailto message to the university email",
+      "ac": "AC-07, FR-09",
+      "status": "PASS",
+      "error": "",
+      "ms": 301
+    },
+    {
+      "engine": "chromium",
+      "id": "T11",
+      "title": "Responsive: no horizontal scroll at 375/768/1280 px; mobile menu opens and closes",
+      "ac": "AC-08, NFR-01, US-06",
+      "status": "PASS",
+      "error": "",
+      "ms": 2161
+    },
+    {
+      "engine": "chromium",
+      "id": "T12",
+      "title": "Accessibility basics: lang, one h1, labelled fields, hidden decorative SVG, skip link first, visible focus",
+      "ac": "AC-09, NFR-03, US-07",
+      "status": "PASS",
+      "error": "",
+      "ms": 1076
+    },
+    {
+      "engine": "chromium",
+      "id": "T13",
+      "title": "Contrast: body text, muted text, links and buttons reach WCAG AA 4.5:1 in light and dark mode",
+      "ac": "AC-09, NFR-03",
+      "status": "PASS",
+      "error": "",
+      "ms": 131
+    },
+    {
+      "engine": "chromium",
+      "id": "T14",
+      "title": "404: unknown address shows the 404 page with links to the three home pages",
+      "ac": "FR-11",
+      "status": "PASS",
+      "error": "",
+      "ms": 52
+    },
+    {
+      "engine": "chromium",
+      "id": "T15",
+      "title": "Privacy and CSP: CSP meta on every page, no external requests, no cookies, only \"lang\" in storage",
+      "ac": "AC-10, NFR-04, NFR-05",
+      "status": "PASS",
+      "error": "",
+      "ms": 875
+    },
+    {
+      "engine": "chromium",
+      "id": "T16",
+      "title": "Content quality: same keys in kk/ru/en, no empty strings, no placeholder text, no private identifiers",
+      "ac": "NFR-07, Task 04",
+      "status": "PASS",
+      "error": "",
+      "ms": 5
+    },
+    {
+      "engine": "chromium",
+      "id": "T17",
+      "title": "Graceful failure: without JavaScript all pages, navigation and the language chooser still work",
+      "ac": "NFR-01, NFR-05",
+      "status": "PASS",
+      "error": "",
+      "ms": 193
+    },
+    {
+      "engine": "chromium",
+      "id": "T18",
+      "title": "Motion and print: reduced motion shows content immediately; print shows all content (regression D-01)",
+      "ac": "NFR-03, D-01",
+      "status": "FAIL",
+      "error": "print: last card opacity 0.0149987",
+      "ms": 284
+    }
+  ]
+}

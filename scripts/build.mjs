@@ -111,7 +111,7 @@ const renderers = {
   education(c) {
     const p = c.education;
     const items = p.items
-      .map((i) => `<li class="timeline-item reveal"><h3>${esc(i.title)}</h3><p class="meta">${esc(i.meta)}</p><p>${esc(i.text)}</p></li>`)
+      .map((i) => `<li class="timeline-item reveal"><h2 class="timeline-title">${esc(i.title)}</h2><p class="meta">${esc(i.meta)}</p><p>${esc(i.text)}</p></li>`)
       .join('');
     const subjects = p.subjects
       .map((s) => `<li class="card reveal"><h3>${esc(s.name)}</h3><p>${esc(s.text)}</p></li>`)

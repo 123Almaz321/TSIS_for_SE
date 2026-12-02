@@ -360,6 +360,10 @@ main:focus {
   background: var(--accent);
 }
 
+.timeline-title {
+  font-size: 1.08rem;
+}
+
 .meta {
   color: var(--muted);
   font-size: 0.95rem;
@@ -548,6 +552,7 @@ textarea {
   .js .reveal {
     opacity: 1;
     transform: none;
+    transition: none;
   }
 
   .site-header,
@@ -564,6 +569,17 @@ textarea {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+  .header-inner,
+  .nav-wrap {
+    gap: 0.6rem;
+  }
+
+  .nav-list a {
+    padding-inline: 0.45rem;
   }
 }
 

@@ -1,0 +1,26 @@
+
+> almaz-kurakov-personal-website@0.1.0 test
+> node scripts/build.mjs && node tests/run.mjs
+
+Built 17 pages into dist/
+PASS  chromium  T01  Navigation: every nav link opens the right page and marks it current
+PASS  chromium  T02  Home: name, university, major and goal visible on the first screen (1280 and 375 px)
+PASS  chromium  T03  Language switcher keeps the same page and changes lang, navigation and headings
+PASS  chromium  T04  Metadata: translated title and description, UTF-8, hreflang alternates on every page
+PASS  chromium  T05  Language memory and browser-language fallback on the root address
+PASS  chromium  T06  Education: KBTU, major, Lyceum No. 166 and at least 7 completed subjects in every language
+PASS  chromium  T07  Projects: technologies and status on every card; external links are safe
+PASS  chromium  T08  Links and assets: every internal link, stylesheet, script and icon on all pages resolves
+PASS  chromium  T09  Contact form: empty, invalid email and short message show errors in the page language
+PASS  chromium  T10  Contact form: valid input prepares a mailto message to the university email
+PASS  chromium  T11  Responsive: no horizontal scroll at 375/768/1280 px; mobile menu opens and closes
+PASS  chromium  T12  Accessibility basics: lang, one h1, labelled fields, hidden decorative SVG, skip link first, visible focus
+PASS  chromium  T13  Contrast: body text, muted text, links and buttons reach WCAG AA 4.5:1 in light and dark mode
+PASS  chromium  T14  404: unknown address shows the 404 page with links to the three home pages
+PASS  chromium  T15  Privacy and CSP: CSP meta on every page, no external requests, no cookies, only "lang" in storage
+PASS  chromium  T16  Content quality: same keys in kk/ru/en, no empty strings, no placeholder text, no private identifiers
+PASS  chromium  T17  Graceful failure: without JavaScript all pages, navigation and the language chooser still work
+FAIL  chromium  T18  Motion and print: reduced motion shows content immediately; print shows all content (regression D-01)
+      → print: last card opacity 0.0149987
+
+17/18 passed · engines run: chromium · not run: firefox, webkit (browser not installed)

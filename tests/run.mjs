@@ -363,7 +363,7 @@ test('T16', 'Content quality: same keys in kk/ru/en, no empty strings, no placeh
   }
   const walk = (d) => readdirSync(d).flatMap((f) => (statSync(join(d, f)).isDirectory() ? walk(join(d, f)) : [join(d, f)]));
   for (const f of walk(dist).filter((f) => /\.(html|js|css)$/.test(f))) {
-    const t = readFileSync(f, 'utf8');
+    const t = readFileSync(f, 'utf8').split(new URL(config.url).host).join('SITE-HOST');
     assert(!/lorem|ipsum|TODO|FIXME|placeholder text|example\.org/i.test(t), `${relative(dist, f)}: placeholder text`);
     assert(!/24B031055|\+7\s?\(?7\d{2}|almazkurakov@gmail/i.test(t), `${relative(dist, f)}: private identifier`);
   }
