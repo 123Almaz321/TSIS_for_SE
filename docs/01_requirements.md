@@ -84,5 +84,5 @@ No authentication or private area (nothing private is published, so no login is 
 ## Iterations
 | Iteration | Goal | Result |
 | --- | --- | --- |
-| 1 — First usable version | Generate the site from these requirements and the design; all three languages | See `docs/06_iterations.md` |
-| 2 — Quality and launch | Review findings, user test findings, deployment | See `docs/06_iterations.md` |
+| 1 — First usable version | Generate the site from these requirements and the design; all three languages | See "Iterations" in `01_Report.pdf` (Section 1) |
+| 2 — Quality and launch | Review findings, user test findings, deployment | See "Iterations" in `01_Report.pdf` (Section 1) |

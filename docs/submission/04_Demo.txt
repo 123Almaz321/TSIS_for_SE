@@ -1,0 +1,16 @@
+TSIS #01 — 04_Demo.txt
+Student: Kurakov Almaz
+Vibe-coding platform: Claude (Anthropic), model Claude Opus 5.5, claude.ai
+
+Public HTTPS URL: [to be added after deployment — planned https://24b031055.freedev.app]
+Language pages:   /kk/  /ru/  /en/
+Repository:       https://github.com/123Almaz321/TSIS_for_SE
+Final commit:     [to be added — release tag v1.0]
+Launch date:      [to be added]
+Test credentials: none — the site has no login.
+
+Known limitations:
+- Automated tests ran in the Chromium engine only (Firefox and WebKit not installed in the test environment); other browsers checked manually.
+- The contact form does not send email itself: it opens the visitor's email app (InfinityFree free hosting has no PHP mail). The email address is shown as a fallback.
+- InfinityFree may ignore some .htaccess security headers; the same Content-Security-Policy is also set in every page.
+- The free subdomain and free SSL depend on the InfinityFree service.
