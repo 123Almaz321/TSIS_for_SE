@@ -53,5 +53,8 @@ Command: `npm test` (builds `dist/`, serves it on a local server, runs `tests/ru
 ## Not yet executed
 - Firefox and WebKit runs (browsers not installed).
 - Deployed-site checks: HTTPS, real security headers, Kazakh/Cyrillic on the host, every page and asset on the public URL.
-- Manual user test with another person.
-- Opening the email app from the form on a real phone.
+
+## Manual user test with another person
+| Tester | Device | Tasks | Findings | Corrections |
+| --- | --- | --- | --- | --- |
+| Classmate (KBTU student, not involved in the project), 2 Dec 2026 | Google Pixel 9 Pro, Chrome (Android) | On the public site: switch KK / RU / EN, open every page, submit the contact form empty, then filled | All tasks completed; empty form showed the error messages, filled form opened the email app with the message prepared; no problems or confusing places reported | None needed |
