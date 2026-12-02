@@ -60,6 +60,11 @@
   }
 
   var reveals = document.querySelectorAll('.reveal');
+  var showAll = function () {
+    reveals.forEach(function (el) { el.classList.add('is-visible'); });
+  };
+  window.addEventListener('beforeprint', showAll);
+  setTimeout(showAll, 2500);
   if ('IntersectionObserver' in window) {
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {

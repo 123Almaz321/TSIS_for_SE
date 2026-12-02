@@ -544,6 +544,21 @@ textarea {
   transform: none;
 }
 
+@media print {
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .site-header,
+  .skip-link,
+  .lang-switch,
+  .menu-toggle,
+  #contact-form {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .js .reveal {
     opacity: 1;
