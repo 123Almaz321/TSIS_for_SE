@@ -1,0 +1,26 @@
+flowchart LR
+  subgraph Source["Repository (source)"]
+    C1["content/kk.json"]
+    C2["content/ru.json"]
+    C3["content/en.json"]
+    T["scripts/build.mjs<br/>templates + renderers"]
+    CSS["src/assets/css/style.css"]
+    JS["src/assets/js/main.js"]
+    HT["src/.htaccess, robots.txt"]
+  end
+  subgraph Dist["dist/ (uploaded to htdocs)"]
+    P1["/kk/*.html"]
+    P2["/ru/*.html"]
+    P3["/en/*.html"]
+    R["index.html, 404.html"]
+    AS["assets/"]
+  end
+  C1 & C2 & C3 --> T
+  T --> P1 & P2 & P3 & R
+  CSS --> AS
+  JS --> AS
+  HT --> Dist
+  subgraph Browser
+    MJ["main.js:<br/>language memory<br/>mobile menu<br/>form validation<br/>reveal animation"]
+  end
+  AS --> MJ

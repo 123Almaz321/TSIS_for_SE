@@ -1,0 +1,23 @@
+sequenceDiagram
+  actor V as Visitor
+  participant B as Browser
+  participant S as InfinityFree (HTTPS)
+  participant J as main.js
+  participant L as localStorage
+  V->>B: open https://24b031055.freedev.app/
+  B->>S: GET /index.html
+  S-->>B: language chooser page
+  B->>J: run main.js
+  J->>L: read "lang"
+  alt saved language exists
+    L-->>J: "ru"
+    J->>B: go to /ru/
+  else no saved language
+    J->>B: go to /kk/, /ru/ or /en/ from navigator.language
+  end
+  B->>S: GET /ru/index.html
+  S-->>B: page with lang="ru"
+  V->>B: click "Қазақша" in the switcher
+  J->>L: save "kk"
+  B->>S: GET /kk/index.html (same page, other language)
+  S-->>B: page with lang="kk"
