@@ -7,7 +7,7 @@ Language pages:   https://almazkurakov.infinityfree.me/kk/
                   https://almazkurakov.infinityfree.me/ru/
                   https://almazkurakov.infinityfree.me/en/
 Repository:       https://github.com/123Almaz321/TSIS_for_SE
-Final commit:     5c6e87e (tag v1.1, design update; later commits change only the submission documents; launch release v1.0 = 382f58d)
+Final commit:     FINAL_COMMIT (tag v1.2; launch release v1.0 = 382f58d)
 Launch date:      2 December 2026
 Test credentials: none — the site has no login.
 

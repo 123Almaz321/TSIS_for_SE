@@ -1,6 +1,6 @@
 Fonts in this folder
 - inter-regular.woff, inter-semibold.woff: Inter by The Inter Project Authors (https://github.com/rsms/inter), subset to Latin and Cyrillic (incl. Kazakh).
-- almaz-block.woff: "Almaz Block", a modified version of Inter Display Black: curves replaced by straight, chamfered segments; renamed as required by the licence.
+- almaz-block-v2.woff: "Almaz Block", a modified version of Inter Display Black: curves replaced by straight, chamfered segments; renamed as required by the licence.
 
 Copyright 2016-2023 The Inter Project Authors. Modifications 2026 Almaz Kurakov.
 Licensed under the SIL Open Font License, Version 1.1:

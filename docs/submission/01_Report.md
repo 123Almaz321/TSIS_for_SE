@@ -13,9 +13,9 @@ date: "December 2026"
 | Vibe-coding platform | Claude (Anthropic), model Claude Opus 5.5, claude.ai |
 | Public URL | https://almazkurakov.infinityfree.me/ |
 | Repository | https://github.com/123Almaz321/TSIS_for_SE |
-| Release | launched 2 December 2026 (`v1.0`); design update `v1.1` on 5 December; final commit recorded in `04_Demo.txt` |
+| Release | launched 2 December 2026 (`v1.0`); design update `v1.1` and font fix `v1.2` on 5 December; final commit recorded in `04_Demo.txt` |
 | Languages | Kazakh, Russian, English (5 pages each + language chooser + 404) |
-| Tests | 18 automated tests, **18 / 18 passed** (final run, Chromium); 10 defects found and fixed; user test with a classmate on a real phone; live checks on the public URL |
+| Tests | 18 automated tests, **18 / 18 passed** (final run, Chromium); 11 defects found and fixed; user test with a classmate on a real phone; live checks on the public URL |
 | Engineering trail | requirements and design committed before code (`a7ccfc7`) → first output (`v0.1-first-output`) → testing → debugging → refactoring → agentic review |
 
 # 1. Requirements baseline and Agile plan (T1)
@@ -106,7 +106,7 @@ No authentication or private area (nothing private is published, so no login is 
 | --- | --- | --- |
 | 1 — First usable version | Generate the site from these requirements and the design; all three languages | See "Iterations" in `01_Report.pdf` (Section 1) |
 | 2 — Quality and launch | Review findings, user test findings, deployment | See "Iterations" in `01_Report.pdf` (Section 1) |
-| 3 — Design update (5 Dec) | New visual style requested by the owner (DD-04): black theme, uppercase tracked navigation, square inverting buttons, self-hosted display font; 0 px overflow at 320–1280 px in all 15 pages | Three text checks read CSS-uppercased text (D-10) and were fixed; release `v1.1` |
+| 3 — Design update (5 Dec) | New visual style requested by the owner (DD-04): black theme, uppercase tracked navigation, square inverting buttons, self-hosted display font; 0 px overflow at 320–1280 px in all 15 pages | Three text checks read CSS-uppercased text (D-10); the owner found wide letter gaps on Windows (D-11); both fixed; releases `v1.1` and `v1.2` |
 
 ## Teacher supervision checkpoints
 No supervision meetings with the teacher were held for this TSIS, so no teacher feedback was received and nothing was changed because of it. The checkpoints were replaced by self-checks against the brief and by the agentic review:
@@ -124,7 +124,7 @@ No supervision meetings with the teacher were held for this TSIS, so no teacher 
 | --- | --- | --- |
 | 1 — First usable version (2 Dec) | Requirements, privacy review, design, UML, site in 3 languages, first output tagged `v0.1-first-output` | D-01 found on the first screenshot and fixed |
 | 2 — Quality and launch (2 Dec →) | 18 tests, D-02…D-07 fixed, refactoring R-01…R-08, agentic review (7 accepted, 1 corrected, 1 rejected), facts checked against the transcript, deployment and live checks | "Live" claim removed until launch (RV-01); mobile language switcher visible (RV-09); stricter CSP (RV-05) |
-| 3 — Design update (5 Dec) | New visual style requested by the owner (DD-04): black theme, uppercase tracked navigation, square inverting buttons, self-hosted display font; 0 px overflow at 320–1280 px in all 15 pages | Three text checks read CSS-uppercased text (D-10) and were fixed; release `v1.1` |
+| 3 — Design update (5 Dec) | New visual style requested by the owner (DD-04): black theme, uppercase tracked navigation, square inverting buttons, self-hosted display font; 0 px overflow at 320–1280 px in all 15 pages | Three text checks read CSS-uppercased text (D-10); the owner found wide letter gaps on Windows (D-11); both fixed; releases `v1.1` and `v1.2` |
 
 # 2. Content, privacy and ethics (T2)
 
@@ -364,6 +364,7 @@ Command: `npm test` (builds `dist/`, serves it on a local server, runs `tests/ru
 | D-08 | T06 (after RV-02 renaming) | **Test defect**: T06 counted a paired subject as two only when its name ended in "1 and 2"; the official transcript name "Programming Principles I and II" (and «... I және II», «... I и II») was counted as one, so kk failed with 6 of 7 subjects | Root cause: counting rule tied to one spelling. Fix: the rule accepts "2" or "II" followed by a space or the end of the name. Subjects on the site were not changed. Re-run: 18/18 PASS | fixed |
 | D-09 | Owner's header check on the public site (DevTools, 2 Dec 2026) | CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy and Permissions-Policy were present, but **Strict-Transport-Security was missing**; HTML pages were also served with `Cache-Control: max-age=2592000` (30 days), so visitors could keep seeing an old page with new images (seen by the owner during deployment) | Root cause: the `<If>` condition for HTTPS did not match behind the InfinityFree proxy, and the host adds a 30-day cache to every file. Fix: HSTS (`max-age=86400`) is sent on every response — browsers ignore it over plain HTTP, so this is safe; `.html` files get `Cache-Control: no-cache`; CSS, JS and images are versioned by content hash (`?v=`), so a long cache for them is harmless. Re-run: 18/18; live headers re-checked by the owner | fixed |
 | D-10 | Run after the redesign (5 Dec) | **Test defect**: T01, T03 and T06 failed after the redesign although the pages were correct — they compared `innerText`, which returns text after CSS `text-transform: uppercase` ("ГЛАВНАЯ" ≠ "Главная") | Root cause: the tests read rendered text instead of the text in the page. Fix: these three checks use `textContent`; nothing else in the tests changed. Re-run: 18/18 PASS |
+| D-11 | Owner's check on Windows, Chrome (5 Dec) | Headings in "Almaz Block" had huge gaps between letters ("A B O U T  M E") and the "AK" logo was cut off; on Linux Chrome the same page looked correct, so the tests and the AI's screenshots missed it | Root cause: when the font was generated, glyph widths inside the CFF outlines were written without subtracting `nominalWidthX` (1297 units), so every letter was about 1297 units too wide for renderers that read CFF widths (Windows); Linux reads the `hmtx` table, which was correct. Fix: widths written relative to `nominalWidthX`; all 633 glyphs of the three fonts checked: CFF width = `hmtx` width; file renamed (`almaz-block-v2.woff`) so cached copies are not reused. Release `v1.2` | fixed |
 
 ![D-02 before: Russian header overflows at 768 px](img/defect-D02-ru-768.png){width=49%} ![D-02 after](img/after-D02-ru-768.png){width=49%}
 
@@ -449,7 +450,7 @@ Tests after the changes: run 6 — **18 / 18** (`docs/evidence/tests/run-6-outpu
 | Hosting | InfinityFree free plan; nothing purchased |
 | Public URL | https://almazkurakov.infinityfree.me/ (free subdomain, free SSL certificate) |
 | Launch date | 2 December 2026 |
-| Release | tag `v1.0` at launch; design update tagged `v1.1` (5 December); final commit recorded in `04_Demo.txt` |
+| Release | tag `v1.0` at launch; design update tagged `v1.1` and font fix `v1.2` (5 December); final commit recorded in `04_Demo.txt` |
 | Upload method | `npm test` (builds `dist/` and runs 18 tests) → contents of `dist/` packed as `site-upload.zip` → InfinityFree File Manager, *Upload & Unzip* into `htdocs` (host placeholder files removed) |
 
 **Problems during deployment and what was done:**
@@ -493,7 +494,7 @@ Launch was where I made my own mistakes. First I uploaded the whole repository f
 
 About the photo: at first it was left out, because the poster seemed to show two other people. In fact all three faces are mine. I chose to publish it as a parody. The report records the remaining copyright risk, and the photo can be replaced at once if needed.
 
-Three days after launch I changed the look to a black, poster-like style. The redesign broke three tests that compared upper-case rendered text instead of the page content (D-10). Tests should check meaning, not appearance.
+Three days after launch I changed the look to a black, poster-like style. The redesign broke three tests that compared upper-case rendered text (D-10), and my own font looked broken only on Windows (D-11). Tests should check meaning, and a design must be seen on the visitor's system.
 
 A classmate tested the public site on a Pixel 9 Pro and completed every task without problems. Remaining limitations:
 
