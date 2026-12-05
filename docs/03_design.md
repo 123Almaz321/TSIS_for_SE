@@ -30,14 +30,17 @@ No server storage. The browser keeps one value, `localStorage.lang`. The contact
 | --- | --- | --- | --- |
 | DD-01 | Pre-generated pages per language (`/kk/`, `/ru/`, `/en/`) | One page with JavaScript replacing texts | + correct `lang`, titles and metadata per language, works without JS, shareable links per language; − a build step and 15 HTML files instead of 5 |
 | DD-02 | Contact form opens the visitor's email app (`mailto:`) | PHP `mail()` on InfinityFree; third-party form service | + no personal data stored or sent to third parties, works on free hosting where PHP mail is disabled; − needs an email app on the visitor's device, so the email address is also shown as a fallback |
-| DD-03 | Own CSS with system fonts, no framework | Bootstrap / Tailwind via CDN | + under 20 KB CSS, strict CSP (`'self'` only), no external requests; − layout and components written by hand |
+| DD-03 | Own CSS, no framework | Bootstrap / Tailwind via CDN | + under 20 KB CSS, strict CSP (`'self'` only), no external requests; − layout and components written by hand |
+| DD-04 | Visual redesign (v1.1, 5 Dec): black background, white text, uppercase navigation with wide letter spacing, underlined current page, square white and outline buttons that invert on hover, inverted square tags; headings in a self-hosted angular display font "Almaz Block" | Web fonts from Google Fonts or another CDN; keeping system fonts | + one bold look the owner chose, fonts served from the site itself, so CSP stays `'self'` and no visitor data goes to a font service; Kazakh letters covered; − about 125 KB of fonts on first visit, dark theme only |
 
 ## Reuse and licences
 | Reused item | Licence | Where |
 | --- | --- | --- |
 | Node.js built-in modules (`fs`, `path`) | MIT (Node.js) | build script |
 | Playwright (test tool only, not deployed) | Apache-2.0 | `tests/` |
-| No third-party CSS, JS, fonts or images are deployed | — | — |
+| Inter (Regular, SemiBold), subset to Latin and Cyrillic | SIL OFL 1.1 | `assets/fonts/`, body and UI text |
+| "Almaz Block": Inter Display Black with curves replaced by straight chamfered segments, renamed as the licence requires | SIL OFL 1.1 (modified version) | `assets/fonts/`, headings; licence in `assets/fonts/OFL.txt` |
+| No third-party CSS, JS or images are deployed | — | — |
 
 Own code is published under the MIT licence (`LICENSE`); the personal texts are © Almaz Kurakov.
 

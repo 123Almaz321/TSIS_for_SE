@@ -1,38 +1,44 @@
 :root {
-  color-scheme: light dark;
-  --bg: #f7f7f4;
-  --surface: #ffffff;
-  --text: #1b1f24;
-  --muted: #545b66;
-  --line: #dfe2e6;
-  --accent: #0b5f73;
-  --accent-strong: #084655;
-  --accent-soft: #e3f1f4;
-  --error: #b3261e;
-  --ok: #1e6b35;
-  --radius: 12px;
-  --radius-sm: 8px;
-  --radius-md: 10px;
-  --on-accent: #ffffff;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 4px 16px rgba(0, 0, 0, 0.04);
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: dark;
+  --bg: #0b0b0b;
+  --surface: #121212;
+  --text: #f5f5f5;
+  --muted: #a8a8a8;
+  --line: #2b2b2b;
+  --accent: #ffffff;
+  --accent-strong: #ffffff;
+  --accent-soft: #1f1f1f;
+  --error: #ff7a70;
+  --ok: #7fdc8f;
+  --radius: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --on-accent: #0b0b0b;
+  --shadow: none;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --display: "Almaz Block", "Inter", Impact, "Arial Black", sans-serif;
+  --track: 0.08em;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111417;
-    --surface: #1a1f24;
-    --text: #eceff2;
-    --muted: #aab3bd;
-    --line: #2d343b;
-    --accent: #6cc5d9;
-    --accent-strong: #9ad8e6;
-    --accent-soft: #1d3138;
-    --error: #ff8a80;
-    --ok: #7ed492;
-    --shadow: none;
-    --on-accent: #0d1215;
-  }
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-regular.woff") format("woff");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../fonts/inter-semibold.woff") format("woff");
+  font-weight: 600 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Almaz Block";
+  src: url("../fonts/almaz-block.woff") format("woff");
+  font-weight: 400 900;
+  font-display: swap;
 }
 
 *,
@@ -61,17 +67,34 @@ h3 {
   margin: 0 0 0.5em;
 }
 
+h1,
+h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+}
+
 h1 {
-  font-size: clamp(2rem, 5vw, 2.9rem);
-  letter-spacing: -0.02em;
+  font-size: clamp(1.9rem, 9.5vw, 5.2rem);
+  hyphens: auto;
+  overflow-wrap: break-word;
+  margin-bottom: 0.35em;
 }
 
 h2 {
-  font-size: 1.35rem;
+  font-size: clamp(1.2rem, 5.2vw, 1.9rem);
+  margin-bottom: 0.6em;
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 h3 {
-  font-size: 1.08rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--track);
 }
 
 p {
@@ -80,17 +103,18 @@ p {
 
 a {
   color: var(--accent);
-  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
 }
 
 a:hover {
   color: var(--accent-strong);
+  text-decoration-thickness: 2px;
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
 }
 
 .container {
@@ -127,7 +151,7 @@ a:hover {
 }
 
 .site-header {
-  background: var(--surface);
+  background: var(--bg);
   border-bottom: 1px solid var(--line);
 }
 
@@ -142,7 +166,10 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-weight: 700;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--track);
+  font-size: 0.9rem;
   color: var(--text);
   text-decoration: none;
   margin-right: auto;
@@ -159,8 +186,8 @@ a:hover {
 }
 
 .logo-mark text {
-  fill: #fff;
-  font: 700 15px var(--font);
+  fill: var(--on-accent);
+  font: 400 17px var(--display);
 }
 
 .nav-wrap {
@@ -186,33 +213,39 @@ a:hover {
 .lang-switch a {
   display: block;
   padding: 0.45rem 0.7rem;
-  border-radius: var(--radius-sm);
   color: var(--text);
   text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: var(--track);
+  font-size: 0.86rem;
+  font-weight: 600;
 }
 
-.nav-list a:hover,
-.lang-switch a:hover {
-  background: var(--accent-soft);
+.nav-list a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.45em;
 }
 
 .nav-list a[aria-current="page"] {
   color: var(--accent);
-  font-weight: 700;
-  box-shadow: inset 0 -2px 0 var(--accent);
-  border-radius: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.45em;
 }
 
 .lang-switch ul {
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  padding: 2px;
+  gap: 0.15rem;
 }
 
 .lang-switch a {
-  font-size: 0.9rem;
-  font-weight: 600;
-  padding: 0.3rem 0.55rem;
+  font-size: 0.8rem;
+  padding: 0.2rem 0.45rem;
+  border: 1px solid transparent;
+}
+
+.lang-switch a:hover {
+  border-color: var(--accent);
 }
 
 .lang-switch a[aria-current="true"] {
@@ -223,13 +256,21 @@ a:hover {
 .menu-toggle {
   display: none;
   font: inherit;
+  font-size: 0.86rem;
   font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--track);
   padding: 0.45rem 0.9rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
+  border: 1px solid var(--accent);
+  background: transparent;
   color: var(--text);
   cursor: pointer;
+}
+
+.menu-toggle:hover,
+.menu-toggle[aria-expanded="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 main {
@@ -250,7 +291,7 @@ main:focus {
   margin: 1.5rem auto 2rem;
   padding: 10px;
   border: 1px solid var(--line);
-  border-radius: calc(var(--radius) + 10px);
+  border-radius: 22px;
   background: var(--surface);
 }
 
@@ -258,13 +299,16 @@ main:focus {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: var(--radius);
+  border-radius: 12px;
 }
 
 .eyebrow {
-  color: var(--accent);
-  font-weight: 700;
-  margin-bottom: 0.25rem;
+  font-family: var(--display);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: clamp(1.1rem, 2.4vw, 1.5rem);
+  color: #d9d9d9;
+  margin-bottom: 0.6rem;
 }
 
 .lead {
@@ -281,27 +325,33 @@ main:focus {
 
 .button {
   display: inline-block;
-  padding: 0.7rem 1.2rem;
-  border-radius: var(--radius-md);
-  border: 2px solid var(--accent);
+  padding: 0.85rem 1.6rem;
+  border: 1px solid var(--accent);
   background: var(--accent);
   color: var(--on-accent);
   font: inherit;
-  font-weight: 650;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--track);
   text-decoration: none;
   cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
 .button:hover {
-  background: var(--accent-strong);
-  border-color: var(--accent-strong);
-  color: var(--on-accent);
+  background: transparent;
+  color: var(--accent);
 }
-
 
 .button-ghost {
   background: transparent;
   color: var(--accent);
+}
+
+.button-ghost:hover {
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .panel,
@@ -370,15 +420,19 @@ main:focus {
   content: "";
   position: absolute;
   left: calc(-1.5rem - 8px);
-  top: 0.35rem;
+  top: 0.4rem;
   width: 13px;
   height: 13px;
-  border-radius: 50%;
   background: var(--accent);
 }
 
 .timeline-title {
-  font-size: 1.08rem;
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: var(--track);
+  line-height: 1.3;
+  margin-bottom: 0.4em;
 }
 
 .meta {
@@ -415,15 +469,25 @@ main:focus {
 }
 
 .tags li {
-  background: var(--accent-soft);
-  color: var(--accent-strong);
-  border-radius: 999px;
-  padding: 0.1rem 0.65rem;
-  font-size: 0.9rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  padding: 0.1rem 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--track);
 }
 
 .project h2 {
-  font-size: 1.2rem;
+  font-size: 1.35rem;
+}
+
+.card {
+  transition: border-color 0.15s ease;
+}
+
+.card:hover {
+  border-color: #6b6b6b;
 }
 
 .more {
@@ -453,8 +517,11 @@ main:focus {
 
 .field label {
   display: block;
-  font-weight: 650;
-  margin-bottom: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: var(--track);
+  margin-bottom: 0.35rem;
 }
 
 input,
@@ -463,8 +530,7 @@ textarea {
   font: inherit;
   color: var(--text);
   background: var(--bg);
-  border: 1px solid #8a929c;
-  border-radius: var(--radius-sm);
+  border: 1px solid #6b6b6b;
   padding: 0.6rem 0.75rem;
 }
 
@@ -501,7 +567,7 @@ textarea {
 
 .site-footer {
   border-top: 1px solid var(--line);
-  background: var(--surface);
+  background: var(--bg);
   color: var(--muted);
   font-size: 0.95rem;
 }
@@ -655,6 +721,7 @@ textarea {
   }
 
   .nav-list a[aria-current="page"] {
+    text-decoration: none;
     box-shadow: inset 3px 0 0 var(--accent);
   }
 

@@ -17,7 +17,7 @@ const esc = (s) =>
 const file = (page) => `${page}.html`;
 const pageUrl = (lang, page) => `${config.url}/${lang}/${page === 'index' ? '' : file(page)}`;
 
-const logo = `<svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40" rx="10"/><text x="20" y="26" text-anchor="middle">AK</text></svg>`;
+const logo = `<svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><rect width="40" height="40"/><text x="20" y="26" text-anchor="middle">AK</text></svg>`;
 const extIcon = `<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M9 2h5v5M14 2 7 9M12 9v4a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h4"/></svg>`;
 
 const langAttrs = (l) => `hreflang="${l}" lang="${l}" data-lang="${l}"`;
@@ -80,7 +80,7 @@ function head({ lang, title, description, canonical, alternates, assets }) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   ${canonical ? `<link rel="canonical" href="${esc(canonical)}">` : ''}

@@ -50,7 +50,7 @@ test('T01', 'Navigation: every nav link opens the right page and marks it curren
         const href = await page.locator(`.nav-list a:has-text("${content[l].nav[to]}")`).first().getAttribute('href');
         assert(href === file(to), `${l}/${from}: link to ${to} is ${href}`);
       }
-      const current = await page.locator('.nav-list a[aria-current="page"]').innerText();
+      const current = await page.locator('.nav-list a[aria-current="page"]').textContent();
       assert(current.trim() === content[l].nav[from], `${l}/${from}: aria-current on "${current}"`);
     }
     await page.goto(`${BASE}/${l}/index.html`);
@@ -87,7 +87,7 @@ test('T03', 'Language switcher keeps the same page and changes lang, navigation 
         await page.waitForURL(`**/${to}/${file(pg)}`);
         const lang = await page.getAttribute('html', 'lang');
         assert(lang === to, `${from}->${to} ${pg}: html lang=${lang}`);
-        const nav = await page.locator('.nav-list a').first().innerText();
+        const nav = await page.locator('.nav-list a').first().textContent();
         assert(nav.trim() === content[to].nav.index, `${to} ${pg}: nav label "${nav}"`);
       }
     }
@@ -137,7 +137,7 @@ test('T06', 'Education: KBTU, major, Lyceum No. 166 and at least 7 completed sub
     const text = await page.locator('main').innerText();
     assert(/KBTU|КБТУ|ҚБТУ/.test(text), `${l}: KBTU missing`);
     assert(/166/.test(text), `${l}: Lyceum 166 missing`);
-    const names = await page.locator('#subjects-title + .cards h3').allInnerTexts();
+    const names = await page.locator('#subjects-title + .cards h3').allTextContents();
     const count = names.reduce((n, s) => n + (/(and|и|және) (2|II)(\s|$)/.test(s) ? 2 : 1), 0);
     assert(count >= 7, `${l}: only ${count} subjects`);
   }
